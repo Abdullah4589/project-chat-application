@@ -1,27 +1,149 @@
-.form {
+.composerWrap {
+  padding: 6px 20px 18px;
+  background: var(--bg-app);
+  flex-shrink: 0;
+}
+
+.slackComposer {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
   display: flex;
-  border-top: 2px solid #D3D3D3;
+  flex-direction: column;
+  transition: border-color 0.12s ease;
 }
 
-.input {
+.slackComposer:focus-within {
+  border-color: var(--text-secondary);
+}
+
+.composerInput {
+  width: 100%;
   border: none;
-  border-radius: 0;
-  padding: 5%;
-  width: 80%;
-  font-size: 1.2em;
-}
-
-input:focus, textarea:focus, select:focus{
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 15px;
+  padding: 12px 14px 8px;
   outline: none;
 }
 
-.sendButton {
-  color: #fff !important;
-  text-transform: uppercase;
-  text-decoration: none;
-  background: #2979FF;
-  padding: 20px;
-  display: inline-block;
+.composerInput::placeholder {
+  color: var(--text-muted);
+}
+
+.composerToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px 6px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+}
+
+.composerToolbarLeft,
+.composerToolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composerHint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.emojiAnchor {
+  position: relative;
+}
+
+.composerIconBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
   border: none;
-  width: 20%;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.composerIconBtn:hover,
+.composerIconBtn.active {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.emojiPopover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  z-index: 30;
+}
+
+.emojiCell {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emojiCell:hover {
+  background: var(--bg-surface-hover);
+}
+
+.charCounter {
+  font-size: 11px;
+  color: var(--warning);
+}
+
+.composerSendBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 5px;
+  border: none;
+  background: var(--slack-green);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.composerSendBtn:hover:not(:disabled) {
+  background: var(--slack-green-hover);
+}
+
+.composerSendBtn:disabled {
+  background: var(--bg-surface-hover);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .composerWrap {
+    padding: 6px 12px 12px;
+  }
+
+  .composerHint {
+    display: none;
+  }
 }

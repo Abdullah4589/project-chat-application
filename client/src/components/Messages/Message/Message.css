@@ -1,67 +1,201 @@
-.messageBox {
-  background: #F3F3F3;
-  border-radius: 20px;
-  padding: 5px 20px;
-  color: white;
-  display: inline-block;
-  max-width: 80%;
-}
-
-.messageText {
-  width: 100%;
-  letter-spacing: 0;
-  float: left;
-  font-size: 1.1em;
-  word-wrap: break-word;
-}
-
-.messageText img {
-  vertical-align: middle;
-}
-
-.messageContainer {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 5%;
-  margin-top: 3px;
-}
-
-.sentText {
+.slackSystemRow {
   display: flex;
   align-items: center;
-  font-family: Helvetica;
-  color: #828282;
-  letter-spacing: 0.3px;
+  gap: 8px;
+  padding: 6px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
-.pl-10 {
-  padding-left: 10px;
+.slackSystemText {
+  font-style: italic;
 }
 
-.pr-10 {
-  padding-right: 10px;
+.slackSystemTime {
+  font-size: 11px;
+  opacity: 0.75;
 }
 
-.justifyStart {
-  justify-content: flex-start;
+.slackMsgRow {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 20px;
+  transition: background-color 0.08s ease;
 }
 
-.justifyEnd {
-  justify-content: flex-end;
+.slackMsgRow.grouped {
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
 
-.colorWhite {
-  color: white;
+.slackMsgRow:hover {
+  background-color: var(--bg-row-hover);
 }
 
-.colorDark {
-  color: #353535;
+.slackGutter {
+  width: 36px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
 }
 
-.backgroundBlue {
-  background: #2979FF;
+.slackAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
 }
 
-.backgroundLight {
-  background: #F3F3F3;
+.slackHoverTime {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  opacity: 0;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.slackMsgRow:hover .slackHoverTime {
+  opacity: 1;
+}
+
+.slackMsgContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.slackMsgHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.slackSenderName {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slackYouBadge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-surface-hover);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.slackMsgTime {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.slackMsgText {
+  font-size: 15px;
+  line-height: 1.46;
+  color: var(--text-primary);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.slackReactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.slackReactionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.1s ease, background-color 0.1s ease;
+}
+
+.slackReactionPill:hover {
+  border-color: var(--border-strong);
+}
+
+.slackReactionPill.active {
+  background: var(--slack-blue-soft);
+  border-color: var(--slack-blue);
+  color: var(--slack-blue);
+}
+
+.slackReactionEmoji {
+  font-size: 13px;
+}
+
+.slackReactionCount {
+  font-size: 11.5px;
+}
+
+.slackActionToolbar {
+  position: absolute;
+  top: -14px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.slackMsgRow:hover .slackActionToolbar,
+.slackActionToolbar:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slackActionBtn {
+  border: none;
+  background: transparent;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slackActionBtn:hover {
+  background: var(--bg-surface-hover);
+}
+
+@media (max-width: 640px) {
+  .slackMsgRow {
+    padding: 6px 14px;
+  }
+
+  .slackActionToolbar {
+    display: none;
+  }
 }

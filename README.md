@@ -1,20 +1,40 @@
-# Realtime Chat Application
+# PulseChat — Realtime Chat Application
 
-### [Live Site](https://realtime-chat-application.netlify.com)
+A modern real-time chat application built with **React 18 + Vite** on the frontend and **Node.js + Express + Socket.IO v4** on the backend.
 
-### [🌟 Become a top 1% Next.js developer in only one course](https://jsmastery.pro/next15)
-### [🚀 Land your dream programming job in 6 months](https://jsmastery.pro/masterclass)
+## Features
 
-![Chat Application](https://i.ytimg.com/vi/ZwFA3YMfkoc/maxresdefault.jpg)
+- **Live Rooms & Room Switcher**: Join preset or active rooms with live online user counts, or create custom rooms on the fly.
+- **Typing Indicators**: See who is actively typing in your current room.
+- **Message Reactions & Emoji Picker**: React to messages with quick emoji reactions and insert emojis from the composer picker.
+- **Room History & Grouping**: Recent room messages are preserved in memory, with grouped bubbles, user color avatars, and timestamps.
+- **In-Chat Options**:
+  - Dark & Light theme toggle (persisted in `localStorage`)
+  - Sound notification toggle (Web Audio chime)
+  - Live message search filter
+  - One-click room invite link copy
+  - Responsive mobile sidebar drawer
 
-## Introduction
-This is a code repository for the corresponding video tutorial. 
+## Running Locally
 
-In this video, we will create a full Realtime Chat Application. We're going to use  React on the front end, with NodeJS + Socket.io web socket library on the back end. 
+### 1. Start the Backend Server
+```bash
+cd server
+npm install
+npm run dev
+```
+Runs on `http://localhost:5000` by default (configurable via `PORT` and `CLIENT_ORIGIN`).
 
-By the end of this video, you will have a strong understanding of how to send and receive messages using web sockets and Socket.io to make any real-time application.
+### 2. Start the Frontend Client
+```bash
+cd client
+npm install
+npm run dev
+```
+Runs on `http://localhost:3000` by default. Set `VITE_API_URL` to point to a different backend URL.
 
-## Launch your development career with project-based coaching - https://www.jsmastery.pro
-
-Setup:
-- run ```npm i && npm start``` for both client and server side to start the development server
+### 3. Run Server Tests
+```bash
+cd server
+npm test
+```

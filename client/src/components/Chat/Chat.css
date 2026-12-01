@@ -1,34 +1,42 @@
-.outerContainer {
+.chatShell {
   display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100vh;
-  background-color: #1A1A1D;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-app);
 }
 
-.container {
+.chatMain {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  background: var(--bg-app);
+}
+
+.chatBannerError {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  background: #FFFFFF;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(239, 68, 68, 0.14);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--danger);
+  font-size: 13.5px;
+}
+
+.chatBannerError button {
+  padding: 5px 12px;
   border-radius: 8px;
-  height: 60%;
-  width: 35%;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: transparent;
+  color: var(--danger);
+  font-weight: 600;
+  cursor: pointer;
 }
 
-@media (min-width: 320px) and (max-width: 480px) {
-  .outerContainer {
-    height: 100%;
-  }
-
-  .container {
-    width: 100%;
-    height: 100%;
-  }
-}
-
-@media (min-width: 480px) and (max-width: 1200px) {
-  .container {
-    width: 60%;
-  }
+.chatBannerError button:hover {
+  background: rgba(239, 68, 68, 0.16);
 }
